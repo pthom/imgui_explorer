@@ -691,11 +691,11 @@ def destroy_context(ctx: Optional[Context] = None) -> None:
     pass
 
 # IMGUI_API ImGuiContext* GetCurrentContext();    /* original C++ signature */
-def get_current_context() -> Context:
+def get_current_context() -> Optional[Context]:
     pass
 
 # IMGUI_API void          SetCurrentContext(ImGuiContext* ctx);    /* original C++ signature */
-def set_current_context(ctx: Context) -> None:
+def set_current_context(ctx: Optional[Context]) -> None:
     pass
 
 # Main
@@ -1098,6 +1098,11 @@ def set_scroll_from_pos_y(local_y: float, center_y_ratio: float = 0.5) -> None:
 #  - CORRECT:   PushFont(None, style.FontSizeBase * 2.0)  // use current unscaled size x2 == make text twice bigger
 #  - INCORRECT: PushFont(None, GetFontSize())              // INCORRECT! using size after global factors already applied == GLOBAL SCALING FACTORS WILL APPLY TWICE!
 #  - INCORRECT: PushFont(None, GetFontSize() * 2.0)       // INCORRECT! using size after global factors already applied == GLOBAL SCALING FACTORS WILL APPLY TWICE!
+# IMGUI_API void          PushFont(ImFont* font, float font_size_base_unscaled);              /* original C++ signature */
+def push_font(font: Optional[ImFont], font_size_base_unscaled: float) -> None:
+    """Use None as a shortcut to keep current font. Use 0.0 to keep current size."""
+    pass
+
 # IMGUI_API void          PopFont();    /* original C++ signature */
 def pop_font() -> None:
     pass
@@ -2820,7 +2825,7 @@ def get_style_color_name(idx: Col) -> str:
     pass
 
 # IMGUI_API void          SetStateStorage(ImGuiStorage* storage);                                 /* original C++ signature */
-def set_state_storage(storage: Storage) -> None:
+def set_state_storage(storage: Optional[Storage]) -> None:
     """replace current window storage with our own (if you want to manipulate it yourself, typically clear subsection of it)"""
     pass
 
@@ -10944,6 +10949,64 @@ class ImDrawList:
     def add_concave_poly_filled(self, points: List[ImVec2Like], col: ImU32) -> None:
         pass
 
+    def can_set_sampler_nearest(self) -> bool:
+        """True when the renderer backend supports set_sampler_nearest().
+        C++: ImGui::GetPlatformIO().DrawCallback_SetSamplerNearest != NULL
+        """
+        pass
+
+    def set_sampler_nearest(self) -> None:
+        """Draws the images that follow with nearest sampling (sharp pixels when zoomed in),
+        until set_sampler_linear().
+        Raises RuntimeError when the renderer backend does not support it: check with can_set_sampler_nearest().
+        C++: draw_list->AddCallback(ImGui::GetPlatformIO().DrawCallback_SetSamplerNearest)
+        """
+        pass
+
+    def can_set_sampler_linear(self) -> bool:
+        """True when the renderer backend supports set_sampler_linear().
+        C++: ImGui::GetPlatformIO().DrawCallback_SetSamplerLinear != NULL
+        """
+        pass
+
+    def set_sampler_linear(self) -> None:
+        """Draws the images that follow with linear sampling (smooth), Dear ImGui's default.
+        Raises RuntimeError when the renderer backend does not support it: check with can_set_sampler_linear().
+        C++: draw_list->AddCallback(ImGui::GetPlatformIO().DrawCallback_SetSamplerLinear)
+        """
+        pass
+
+    def can_set_sampler_from_tex(self) -> bool:
+        """True when the renderer backend supports set_sampler_from_tex().
+        C++: ImGui::GetPlatformIO().DrawCallback_SetSamplerFromTex != NULL
+        """
+        pass
+
+    def set_sampler_from_tex(self) -> None:
+        """Draws the images that follow with the filter set on each texture by its creator.
+        For a texture you created in OpenGL (glTexParameteri): a texture made by Dear ImGui (ImTextureData)
+        gets linear sampling. Supported by a few backends only: OpenGL2, OpenGL3, SDL_Renderer3.
+        Come back with reset_render_state(): in OpenGL, a set_sampler_linear() or set_sampler_nearest()
+        after it writes its filter into the textures that follow, which then lose their own.
+        Raises RuntimeError when the renderer backend does not support it: check with can_set_sampler_from_tex().
+        C++: draw_list->AddCallback(ImGui::GetPlatformIO().DrawCallback_SetSamplerFromTex)
+        """
+        pass
+
+    def can_reset_render_state(self) -> bool:
+        """True when the renderer backend supports reset_render_state().
+        C++: ImGui::GetPlatformIO().DrawCallback_ResetRenderState != NULL
+        """
+        pass
+
+    def reset_render_state(self) -> None:
+        """Resets the renderer backend's render state to its defaults (linear sampling),
+        without changing the textures. The way back after set_sampler_from_tex().
+        Raises RuntimeError when the renderer backend does not support it: check with can_reset_render_state().
+        C++: draw_list->AddCallback(ImGui::GetPlatformIO().DrawCallback_ResetRenderState)
+        """
+        pass
+
 # struct ImDrawData    /* original C++ signature */
 class ImDrawData:
     """All draw data to render a Dear ImGui frame
@@ -12130,10 +12193,6 @@ def set_window_focus() -> None:
 @overload
 def set_window_focus(name: Optional[str]) -> None:
     """set named window to be focused / top-most. use None to remove focus."""
-    pass
-
-def push_font(font: Optional[ImFont], font_size_base_unscaled: float) -> None:
-    """Use None as a shortcut to keep current font. Use 0.0 to keep current size."""
     pass
 
 # IMGUI_API bool          SliderFloat2(const char* label, float v[2], float v_min, float v_max, const char* format = "%.3f", ImGuiSliderFlags flags = 0);    /* original C++ signature */
