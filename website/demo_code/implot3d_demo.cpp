@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2024-2026 Breno Cunha Queiroz
 
-// ImPlot3D v0.5 WIP
+// ImPlot3D v0.6 WIP
 
 // Acknowledgments:
 //  ImPlot3D is heavily inspired by ImPlot
@@ -387,8 +387,10 @@ void DemoSurfacePlots() {
 
         // Custom per-point colors
         ImGui::RadioButton("Custom Per-Point", &selected_fill, 2);
-        if (selected_fill == 2)
-            ImGui::SameLine(), ImGui::TextDisabled("R=x, G=y, B=z");
+        if (selected_fill == 2) {
+            ImGui::SameLine();
+            ImGui::TextDisabled("R=x, G=y, B=z");
+        }
 
         ImGui::Unindent();
     }
