@@ -16,8 +16,8 @@ Index of this file:
 // [SECTION] Header mess
 //-----------------------------------------------------------------------------
 
-#define IMGUI_TOUCH_VERSION       "0.1.0"
-#define IMGUI_TOUCH_VERSION_NUM   100     // major * 10000 + minor * 100 + patch
+#define IMGUI_TOUCH_VERSION       "0.1.1"
+#define IMGUI_TOUCH_VERSION_NUM   101     // major * 10000 + minor * 100 + patch
 
 #include "imgui.h"
 
