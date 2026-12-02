@@ -1,6 +1,6 @@
 # Dear ImGui Explorer
 
-The demos of Dear ImGui, ImPlot and ImPlot3D, live in your browser, each beside its code, in C++ and Python, with the API at hand.
+The demos of Dear ImGui, ImPlot, ImPlot3D, ImGuiTouch and ImGuiKit, live in your browser, each beside its code, in C++ and Python, with the API at hand.
 
 **Open it: https://pthom.github.io/imgui_explorer/**
 
